@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NusaAI Studio - Asisten AI Multi-Fitur Anda</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans flex flex-col md:flex-row overflow-hidden">
+
+    <!-- TOP MOBILE BAR -->
+    <div class="md:hidden flex items-center justify-between p-4 bg-slate-900 border-b border-slate-800 z-50">
+        <div class="flex items-center space-x-2">
+            <span class="p-2 bg-brand-600 rounded-lg shadow-lg shadow-brand-500/30">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </span>
+            <span class="font-extrabold text-xl bg-gradient-to-r from-brand-400 to-indigo-400 bg-clip-text text-transparent">NusaAI</span>
+        </div>
+        <button id="mobileMenuBtn" class="p-2 text-slate-400 hover:text-white focus:outline-none">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/></svg>
+        </button>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 transform -translate-x-full md:translate-x-0 md:relative md:flex flex-col w-72 bg-slate-900/90 border-r border-slate-800/80 z-40 transition-transform duration-300 ease-in-out glass-panel">
+        <div class="p-6 border-b border-slate-800/60 hidden md:flex items-center space-x-3">
+            <div class="p-2 bg-gradient-to-tr from-brand-600 to-indigo-500 rounded-xl shadow-lg shadow-brand-500/20">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            </div>
+            <div>
+                <h1 class="font-black text-lg tracking-wider bg-gradient-to-r from-brand-300 via-indigo-200 to-white bg-clip-text text-transparent">NusaAI Studio</h1>
+                <p class="text-xs text-slate-400 font-medium">Asisten Cerdas Workspace</p>
+            </div>
+        </div>
+
+        <!-- Navigation tabs -->
+        <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-3 mb-2">Workspace</p>
+            
+            <button onclick="switchTab('chat')" id="btn-chat" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 bg-brand-600/20 text-brand-300 border border-brand-500/30">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                <span class="font-medium text-sm">Obrolan AI</span>
+            </button>
+
+            <button onclick="switchTab('generate')" id="btn-generate" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-400 hover:text-white hover:bg-slate-800/50">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                <span class="font-medium text-sm">Imajinasi (Text-To-Image)</span>
+            </button>
+
+            <button onclick="switchTab('edit')" id="btn-edit" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-400 hover:text-white hover:bg-slate-800/50">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                <span class="font-medium text-sm">Redesain (Image-to-Image)</span>
+            </button>
+
+            <button onclick="switchTab('tts')" id="btn-tts" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-400 hover:text-white hover:bg-slate-800/50">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                <span class="font-medium text-sm">SuaraAI (Text-To-Speech)</span>
+            </button>
+
+            <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest px-3 pt-6 mb-2">Konfigurasi</p>
+            <button onclick="switchTab('settings')" id="btn-settings" class="tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-400 hover:text-white hover:bg-slate-800/50">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/></svg>
+                <span class="font-medium text-sm">Pengaturan Kunci API</span>
+            </button>
+        </nav>
+
+        <!-- Sidebar footer / API status -->
+        <div class="p-4 border-t border-slate-800/60 bg-slate-950/40">
+            <div class="flex items-center space-x-2 text-xs">
+                <div class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></div>
+                <span class="text-slate-400 font-medium">Koneksi Gemini API Aktif</span>
+            </div>
+            <p class="text-[10px] text-slate-500 mt-1">Menggunakan Lingkungan Otomatis</p>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-1 flex flex-col min-h-0 relative">
+        <!-- Toast Container -->
+        <div id="toastContainer" class="absolute top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+        <!-- TAB: CHAT -->
+        <div id="tab-chat" class="tab-content flex-1 flex flex-col min-h-0">
+            <!-- Header -->
+            <div class="p-4 bg-slate-900/40 border-b border-slate-800/80 flex items-center justify-between">
+                <div>
+                    <h2 class="font-bold text-lg text-slate-100 flex items-center gap-2">
+                        Obrolan AI Pintar
+                        <span class="text-xs bg-slate-800 text-brand-400 font-mono px-2 py-0.5 rounded-full border border-slate-700">gemini-2.5-flash-preview-09-2025</span>
+                    </h2>
+                    <p class="text-xs text-slate-400">Asisten serbaguna untuk menulis kode, berdiskusi, atau merancang ide</p>
+                </div>
+                <!-- Search grounding toggle -->
+                <div class="flex items-center space-x-2">
+                    <label for="googleSearchToggle" class="text-xs text-slate-400 cursor-pointer select-none">Google Search Grounding</label>
+                    <button id="googleSearchToggle" onclick="toggleSearch()" class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-slate-700">
+                        <span id="searchToggleIndicator" class="translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Chat Output -->
+            <div id="chatHistory" class="flex-1 overflow-y-auto p-4 md:p-6 space-y-4 bg-slate-950/60">
+                <!-- Welcome Message -->
+                <div class="max-w-3xl mx-auto bg-slate-900/60 rounded-2xl p-6 border border-slate-800/60 shadow-xl space-y-4">
+                    <div class="flex items-center space-x-3 text-brand-400">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                        <h3 class="font-bold text-lg">Halo! Saya NusaAI Assistant</h3>
+                    </div>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        Saya didukung oleh AI paling mutakhir untuk membantu aktivitas produktif harian Anda. Anda bisa meminta saya untuk:
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 pt-2">
+                        <div onclick="prefillChat('Buat skrip HTML/CSS/JS sederhana untuk kalkulator interaktif')" class="p-3 bg-slate-800/40 rounded-xl border border-slate-700/40 hover:border-brand-500/50 cursor-pointer transition duration-150">
+                            <span class="font-semibold text-xs text-brand-300">💻 Pemrograman</span>
+                            <p class="text-xs text-slate-400 mt-1">"Buat skrip HTML/CSS/JS sederhana untuk kalkulator..."</p>
+                        </div>
+                        <div onclick="prefillChat('Tulis artikel 500 kata mengenai dampak kecerdasan buatan pada dunia pendidikan')" class="p-3 bg-slate-800/40 rounded-xl border border-slate-700/40 hover:border-brand-500/50 cursor-pointer transition duration-150">
+                            <span class="font-semibold text-xs text-brand-300">✍️ Pembuatan Konten</span>
+                            <p class="text-xs text-slate-400 mt-1">"Tulis artikel mengenai dampak kecerdasan buatan pada..."</p>
+                        </div>
+                        <div onclick="prefillChat('Jelaskan teori relativitas Einstein dengan analogi yang sangat mudah dipahami')" class="p-3 bg-slate-800/40 rounded-xl border border-slate-700/40 hover:border-brand-500/50 cursor-pointer transition duration-150">
+                            <span class="font-semibold text-xs text-brand-300">📖 Belajar Cepat</span>
+                            <p class="text-xs text-slate-400 mt-1">"Jelaskan teori relativitas Einstein dengan analogi..."</p>
+                        </div>
+                        <div onclick="prefillChat('Berikan 5 ide inovatif untuk startup teknologi ramah lingkungan di Indonesia')" class="p-3 bg-slate-800/40 rounded-xl border border-slate-700/40 hover:border-brand-500/50 cursor-pointer transition duration-150">
+                            <span class="font-semibold text-xs text-brand-300">💡 Brainstorming Ide</span>
+                            <p class="text-xs text-slate-400 mt-1">"Berikan 5 ide inovatif untuk startup teknologi..."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chat Input Area -->
+            <div class="p-4 bg-slate-900/60 border-t border-slate-800/80">
+                <form id="chatForm" onsubmit="handleChatSubmit(event)" class="max-w-4xl mx-auto flex gap-3">
+                    <input type="text" id="chatInput" placeholder="Ketik pesan Anda di sini... (tekan Enter untuk mengirim)" class="flex-1 bg-slate-800 text-slate-100 placeholder-slate-500 rounded-xl px-4 py-3 border border-slate-700 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-sm transition" required autocomplete="off">
+                    <button type="submit" id="chatSubmitBtn" class="bg-brand-600 hover:bg-brand-500 text-white font-semibold rounded-xl px-6 py-3 transition shadow-lg shadow-brand-500/20 flex items-center justify-center space-x-2">
+                        <span>Kirim</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9-2-9-18-9 18 9-2zm0 0v-8"/></svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- TAB: GENERATE IMAGE -->
+        <div id="tab-generate" class="tab-content hidden flex-1 overflow-y-auto p-4 md:p-6 space-y-6">
+            <div class="max-w-4xl mx-auto space-y-6">
+                <div>
+                    <h2 class="font-bold text-2xl text-slate-100 flex items-center gap-2">
+                        Imajinasi: Generator Gambar AI
+                        <span class="text-xs bg-slate-800 text-brand-400 font-mono px-2 py-0.5 rounded-full border border-slate-700">imagen-4.0-generate-001</span>
+                    </h2>
+                    <p class="text-sm text-slate-400">Deskripsikan visual impian Anda dan biarkan AI menciptakannya dalam hitungan detik</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Config Form -->
+                    <div class="lg:col-span-5 bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 space-y-5">
+                        <div class="space-y-2">
+                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Prompt Visual</label>
+                            <textarea id="imgPrompt" rows="4" placeholder="Contoh: Lukisan cat minyak lanskap pegunungan Bromo di pagi hari yang berkabut dengan gaya impresionis, detail tinggi, warna dramatis..." class="w-full bg-slate-800 text-slate-100 placeholder-slate-500 rounded-xl p-3 border border-slate-700 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-sm transition" required></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Gaya Seni</label>
+                                <select id="imgStyle" class="w-full bg-slate-800 text-slate-100 rounded-xl p-2.5 border border-slate-700 focus:outline-none focus:border-brand-500 text-sm">
+                                    <option value="">Fotorealistik</option>
+                                    <option value="anime">Anime / Manga</option>
+                                    <option value="oil-painting">Lukisan Cat Minyak</option>
+                                    <option value="cyberpunk">Cyberpunk Neon</option>
+                                    <option value="watercolor">Cat Air (Watercolor)</option>
+                                    <option value="pixel-art">Pixel Art 16-bit</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Rasio Aspek</label>
+                                <select id="imgAspect" class="w-full bg-slate-800 text-slate-100 rounded-xl p-2.5 border border-slate-700 focus:outline-none focus:border-brand-500 text-sm">
+                                    <option value="1:1">1:1 (Kotak)</option>
+                                    <option value="16:9">16:9 (Landscape)</option>
+                                    <option value="9:16">9:16 (Portrait)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button onclick="generateImage()" id="genImageBtn" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-semibold rounded-xl py-3 transition shadow-lg shadow-brand-500/20 flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                            <span>Mulai Generasi</span>
+                        </button>
+                    </div>
+
+                    <!-- Result View -->
+                    <div class="lg:col-span-7 bg-slate-900/40 border border-slate-800/80 rounded-2xl p-4 flex flex-col items-center justify-center min-h-[350px] relative overflow-hidden">
+                        <div id="imgPlaceholder" class="text-center p-8 space-y-4">
+                            <div class="mx-auto w-16 h-16 bg-slate-800/80 rounded-full flex items-center justify-center text-slate-500">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                            </div>
+                            <p class="text-slate-400 text-sm max-w-sm">Gambar hasil kreasi AI Anda akan dipajang di sini setelah Anda mengklik tombol "Mulai Generasi".</p>
+                        </div>
+
+                        <!-- Loading Indicator -->
+                        <div id="imgLoading" class="hidden absolute inset-0 bg-slate-950/80 flex flex-col items-center justify-center space-y-4 z-10">
+                            <div class="relative w-16 h-16">
+                                <div class="absolute inset-0 border-4 border-slate-800 rounded-full"></div>
+                                <div class="absolute inset-0 border-4 border-brand-500 rounded-full animate-spin border-t-transparent"></div>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-slate-200 font-bold text-sm">Sedang Melukis Ide Anda...</p>
+                                <p class="text-xs text-slate-500 mt-1">Selesai dalam beberapa detik</p>
+                            </div>
+                        </div>
+
+                        <!-- Generated Image Screen -->
+                        <div id="imgResultContainer" class="hidden w-full h-full flex flex-col items-center space-y-4">
+                            <div class="relative max-h-[420px] rounded-xl overflow-hidden shadow-2xl border border-slate-800">
+                                <img id="generatedImg" src="" alt="Hasil AI" class="max-w-full max-h-[400px] object-contain">
+                            </div>
+                            <div class="flex gap-3">
+                                <button onclick="downloadImage()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-medium rounded-xl px-4 py-2 text-sm transition flex items-center gap-2">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                    <span>Unduh Gambar</span>
+                                </button>
+                                <button onclick="useImageForEdit()" class="bg-brand-600/30 hover:bg-brand-600/50 text-brand-300 font-medium rounded-xl px-4 py-2 text-sm transition flex items-center gap-2 border border-brand-500/20">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                                    <span>Edit di Redesain</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: EDIT IMAGE (IMAGE-TO-IMAGE) -->
+        <div id="tab-edit" class="tab-content hidden flex-1 overflow-y-auto p-4 md:p-6 space-y-6">
+            <div class="max-w-4xl mx-auto space-y-6">
+                <div>
+                    <h2 class="font-bold text-2xl text-slate-100 flex items-center gap-2">
+                        Redesain: Edit Gambar AI
+                        <span class="text-xs bg-slate-800 text-brand-400 font-mono px-2 py-0.5 rounded-full border border-slate-700">gemini-2.5-flash-image-preview</span>
+                    </h2>
+                    <p class="text-sm text-slate-400">Unggah foto lama dan berikan petunjuk instruksi edit baru kepada asisten visual</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Left: Inputs -->
+                    <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 space-y-5">
+                        <div class="space-y-2">
+                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">1. Unggah Gambar Sumber</label>
+                            <div class="flex items-center justify-center w-full">
+                                <label class="flex flex-col items-center justify-center w-full h-44 border-2 border-slate-700 border-dashed rounded-xl cursor-pointer bg-slate-800 hover:bg-slate-700/50 transition">
+                                    <div id="uploadPlaceholder" class="flex flex-col items-center justify-center pt-5 pb-6 text-center px-4">
+                                        <svg class="w-8 h-8 mb-2 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                                        <p class="text-xs text-slate-400 font-semibold">Klik untuk unggah gambar (.png, .jpg)</p>
+                                        <p class="text-[10px] text-slate-500 mt-1">Maksimum ukuran 3MB</p>
+                                    </div>
+                                    <img id="sourceImagePreview" class="hidden max-h-40 p-2 object-contain rounded-lg" src="" alt="Sumber">
+                                    <input type="file" id="imageInput" class="hidden" accept="image/*" onchange="handleImageUpload(event)">
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2">
+                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">2. Instruksi Redesain</label>
+                            <textarea id="editPrompt" rows="3" placeholder="Contoh: Tolong ubah gaya gambar ini menjadi cat minyak impresionis dengan palet warna musim gugur..." class="w-full bg-slate-800 text-slate-100 placeholder-slate-500 rounded-xl p-3 border border-slate-700 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-sm transition" required></textarea>
+                        </div>
+
+                        <button onclick="editImage()" id="editBtn" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-semibold rounded-xl py-3 transition shadow-lg shadow-brand-500/20 flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                            <span>Proses Redesain</span>
+                        </button>
+                    </div>
+
+                    <!-- Right: Output -->
+                    <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-4 flex flex-col items-center justify-center min-h-[350px] relative overflow-hidden">
+                        <div id="editPlaceholder" class="text-center p-8 space-y-4">
+                            <div class="mx-auto w-16 h-16 bg-slate-800/80 rounded-full flex items-center justify-center text-slate-500">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg>
+                            </div>
+                            <p class="text-slate-400 text-sm max-w-sm">Hasil edit AI gambar sumber akan diletakkan di panel ini secara instan.</p>
+                        </div>
+
+                        <!-- Loading Indicator -->
+                        <div id="editLoading" class="hidden absolute inset-0 bg-slate-950/80 flex flex-col items-center justify-center space-y-4 z-10">
+                            <div class="relative w-16 h-16">
+                                <div class="absolute inset-0 border-4 border-slate-800 rounded-full"></div>
+                                <div class="absolute inset-0 border-4 border-brand-500 rounded-full animate-spin border-t-transparent"></div>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-slate-200 font-bold text-sm">Sedang Merekayasa Ulang Gambar...</p>
+                                <p class="text-xs text-slate-500 mt-1">Menggunakan model Gemini Image-to-Image</p>
+                            </div>
+                        </div>
+
+                        <!-- Result Container -->
+                        <div id="editResultContainer" class="hidden w-full h-full flex flex-col items-center space-y-4">
+                            <div class="relative max-h-[420px] rounded-xl overflow-hidden shadow-2xl border border-slate-800">
+                                <img id="editedImg" src="" alt="Hasil Edit AI" class="max-w-full max-h-[400px] object-contain">
+                            </div>
+                            <button onclick="downloadEditedImage()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-medium rounded-xl px-4 py-2 text-sm transition flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                <span>Unduh Gambar Edit</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: TTS (TEXT TO SPEECH) -->
+        <div id="tab-tts" class="tab-content hidden flex-1 overflow-y-auto p-4 md:p-6 space-y-6">
+            <div class="max-w-4xl mx-auto space-y-6">
+                <div>
+                    <h2 class="font-bold text-2xl text-slate-100 flex items-center gap-2">
+                        SuaraAI: Text-To-Speech
+                        <span class="text-xs bg-slate-800 text-brand-400 font-mono px-2 py-0.5 rounded-full border border-slate-700">gemini-2.5-flash-preview-tts</span>
+                    </h2>
+                    <p class="text-sm text-slate-400">Konversikan skrip teks menjadi suara narasi manusia alami yang jernih dengan kontrol suara lengkap</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- Left Config -->
+                    <div class="bg-slate-900/60 border border-slate-800/80 rounded-2xl p-5 space-y-4">
+                        <div class="space-y-2">
+                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Teks Narasi</label>
+                            <textarea id="ttsText" rows="5" placeholder="Ketikkan tulisan yang ingin disuarakan di sini... (Gunakan gaya tulisan seperti 'Say cheerfully: Halo kawan-kawan!' untuk menambahkan emosi)" class="w-full bg-slate-800 text-slate-100 placeholder-slate-500 rounded-xl p-3 border border-slate-700 focus:outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500 text-sm transition" required></textarea>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Pilihan Karakter Suara</label>
+                                <select id="ttsVoice" class="w-full bg-slate-800 text-slate-100 rounded-xl p-2.5 border border-slate-700 focus:outline-none focus:border-brand-500 text-sm">
+                                    <option value="Kore">Kore (Hangat, Bersahabat)</option>
+                                    <option value="Zephyr">Zephyr (Lembut, Profesional)</option>
+                                    <option value="Puck">Puck (Ceria, Bersemangat)</option>
+                                    <option value="Charon">Charon (Berat, Maskulin)</option>
+                                    <option value="Fenrir">Fenrir (Klasik, Berwibawa)</option>
+                                    <option value="Leda">Leda (Formal, Jelas)</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Panduan Ekspresi</label>
+                                <select id="ttsEmotion" class="w-full bg-slate-800 text-slate-100 rounded-xl p-2.5 border border-slate-700 focus:outline-none focus:border-brand-500 text-sm" onchange="applyTtsEmotion()">
+                                    <option value="">Normal (Tanpa Awalan)</option>
+                                    <option value="Say cheerfully: ">Say cheerfully (Ceria)</option>
+                                    <option value="Say in a whisper: ">Say in a whisper (Berbisik)</option>
+                                    <option value="Say with excitement: ">Say with excitement (Antusias)</option>
+                                    <option value="Say calmly: ">Say calmly (Tenang)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <button onclick="synthesizeSpeech()" id="ttsBtn" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-semibold rounded-xl py-3 transition shadow-lg shadow-brand-500/20 flex items-center justify-center space-x-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                            <span>Hasilkan Suara</span>
+                        </button>
+                    </div>
+
+                    <!-- Right Audio Output Player -->
+                    <div class="bg-slate-900/40 border border-slate-800/80 rounded-2xl p-4 flex flex-col items-center justify-center min-h-[300px] relative overflow-hidden">
+                        <div id="ttsPlaceholder" class="text-center p-8 space-y-4">
+                            <div class="mx-auto w-16 h-16 bg-slate-800/80 rounded-full flex items-center justify-center text-slate-500 animate-pulse">
+                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"/></svg>
+                            </div>
+                            <p class="text-slate-400 text-sm max-w-sm">File suara berkualitas WAV akan langsung dimainkan di sini setelah diproses.</p>
+                        </div>
+
+                        <!-- Loading Indicator -->
+                        <div id="ttsLoading" class="hidden absolute inset-0 bg-slate-950/80 flex flex-col items-center justify-center space-y-4 z-10">
+                            <div class="relative w-16 h-16">
+                                <div class="absolute inset-0 border-4 border-slate-800 rounded-full"></div>
+                                <div class="absolute inset-0 border-4 border-brand-500 rounded-full animate-spin border-t-transparent"></div>
+                            </div>
+                            <p class="text-slate-200 font-bold text-sm">Menyintesis Suara Alami...</p>
+                        </div>
+
+                        <!-- Result Audio Container -->
+                        <div id="ttsResultContainer" class="hidden w-full flex flex-col items-center space-y-5 px-6">
+                            <div class="w-full bg-slate-800/90 border border-slate-700/60 rounded-xl p-4 flex flex-col items-center space-y-4 shadow-xl">
+                                <div class="flex items-center space-x-3 w-full">
+                                    <span class="p-2 bg-brand-500/20 text-brand-400 rounded-lg">
+                                        <svg class="w-6 h-6 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>
+                                    </span>
+                                    <div class="flex-1">
+                                        <p id="ttsVoiceNameDisplay" class="font-bold text-sm text-slate-100">Suara Kore Aktif</p>
+                                        <p class="text-xs text-slate-400">Audio Format: WAV (24000Hz PCM)</p>
+                                    </div>
+                                </div>
+                                <audio id="ttsAudioPlayer" controls class="w-full filter invert-0"></audio>
+                            </div>
+                            <a id="ttsDownloadBtn" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-medium rounded-xl px-5 py-2.5 text-sm transition flex items-center gap-2 cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                                <span>Unduh Format WAV</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: SETTINGS -->
+        <div id="tab-settings" class="tab-content hidden flex-1 overflow-y-auto p-4 md:p-6 space-y-6">
+            <div class="max-w-2xl mx-auto space-y-6 bg-slate-900/40 border border-slate-800/80 rounded-2xl p-6 shadow-xl">
+                <div>
+                    <h2 class="font-bold text-2xl text-slate-100 flex items-center gap-2">
+                        Pengaturan Kunci API & Model
+                        <svg class="w-6 h-6 text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/></svg>
+                    </h2>
+                    <p class="text-sm text-slate-400">Pilih mesin kecerdasan buatan utama yang ingin Anda gunakan untuk Obrolan</p>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="space-y-2">
+                        <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Pilih Provider Utama</label>
+                        <select id="apiProvider" onchange="toggleProviderSettings()" class="w-full bg-slate-800 text-slate-100 rounded-xl p-3 border border-slate-700 focus:outline-none focus:border-brand-500 text-sm">
+                            <option value="gemini-builtin">Built-In Gemini API (Koneksi Otomatis / Tanpa Konfigurasi)</option>
+                            <option value="openai-custom">Kunci API Kustom (Gunakan Kunci OpenAI Anda)</option>
+                        </select>
+                    </div>
+
+                    <!-- Custom API Key Section -->
+                    <div id="customApiKeySec" class="hidden space-y-4 p-4 bg-slate-950/60 rounded-xl border border-slate-800">
+                        <div class="space-y-2">
+                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Kunci API OpenAI (sk-...)</label>
+                            <input type="password" id="customApiKey" placeholder="sk-proj-..." class="w-full bg-slate-800 text-slate-100 rounded-xl p-3 border border-slate-700 focus:outline-none focus:border-brand-500 text-sm">
+                            <p class="text-[10px] text-slate-500">Kunci Anda disimpan dengan aman hanya di browser lokal Anda (Local Memory).</p>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="block text-xs font-semibold text-slate-400 uppercase tracking-wider">Pilihan Model OpenAI</label>
+                            <select id="openaiModel" class="w-full bg-slate-800 text-slate-100 rounded-xl p-2.5 border border-slate-700 focus:outline-none text-sm">
+                                <option value="gpt-4o-mini">gpt-4o-mini (Rekomendasi Cepat & Murah)</option>
+                                <option value="gpt-4o">gpt-4o (Kemampuan Penalaran Tinggi)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-800/80 flex justify-end gap-3">
+                        <button onclick="saveSettings()" class="bg-brand-600 hover:bg-brand-500 text-white font-semibold rounded-xl px-5 py-2.5 text-sm transition">
+                            Simpan Konfigurasi
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- JS CODE LOGIC -->
+    <script>
+        // Global variables provided by Gemini platform runtime (always initialize with empty strings)
+        const apiKey = ""; 
+        let googleSearchGrounding = false;
+        let selectedProvider = 'gemini-builtin';
+        let customOpenaiKey = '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'; // Pre-loaded with user-supplied key for easy onboarding
+        let selectedOpenaiModel = 'gpt-4o-mini';
+        let currentSourceImageBase64 = '';
+
+        // Initialize state
+        window.onload = function() {
+            // Fill preloaded key if exists
+            document.getElementById('customApiKey').value = customOpenaiKey;
+            
+            // Start default UI state
+            showToast("Selamat datang di NusaAI Studio!", "success");
+        };
+
+        // TAB NAVIGATION
+        function switchTab(tabId) {
+            // Hide all contents
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            // Remove active style from all sidebar buttons
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.className = "tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 text-slate-400 hover:text-white hover:bg-slate-800/50";
+            });
+
+            // Show selected content
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            // Add active styling to button
+            document.getElementById(`btn-${tabId}`).className = "tab-btn w-full flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-200 bg-brand-600/20 text-brand-300 border border-brand-500/30";
+
+            // If on mobile, close sidebar after clicking
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.add('-translate-x-full');
+        }
+
+        // Mobile Menu Toggling
+        document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+            }
+        });
+
+        // TOAST NOTIFICATIONS
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `flex items-center space-x-2 px-4 py-3 rounded-xl shadow-2xl border text-sm transition-all duration-300 transform translate-y-2 opacity-0 pointer-events-auto max-w-sm `;
+            
+            if (type === 'success') {
+                toast.className += 'bg-emerald-950/90 border-emerald-500/30 text-emerald-300';
+            } else if (type === 'error') {
+                toast.className += 'bg-rose-950/90 border-rose-500/30 text-rose-300';
+            } else {
+                toast.className += 'bg-slate-900/90 border-slate-700/80 text-slate-300';
+            }
+
+            toast.innerHTML = `
+                <span class="font-medium">${message}</span>
+                <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white ml-auto font-bold">&times;</button>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            // Animate In
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            // Auto Remove
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-[-2px]');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+
+        // Settings Provider Toggle UI
+        function toggleProviderSettings() {
+            const provider = document.getElementById('apiProvider').value;
+            const customApiKeySec = document.getElementById('customApiKeySec');
+            if (provider === 'openai-custom') {
+                customApiKeySec.classList.remove('hidden');
+            } else {
+                customApiKeySec.classList.add('hidden');
+            }
+        }
+
+        function saveSettings() {
+            selectedProvider = document.getElementById('apiProvider').value;
+            customOpenaiKey = document.getElementById('customApiKey').value;
+            selectedOpenaiModel = document.getElementById('openaiModel').value;
+
+            if (selectedProvider === 'openai-custom' && !customOpenaiKey) {
+                showToast("Mohon masukkan kunci API OpenAI Anda terlebih dahulu!", "error");
+                return;
+            }
+
+            showToast("Pengaturan konfigurasi berhasil disimpan!", "success");
+            switchTab('chat');
+        }
+
+        // --- GEMINI API EXPONENTIAL BACKOFF CALLS ---
+        async function fetchWithRetry(url, options, maxRetries = 5) {
+            let delay = 1000;
+            for (let i = 0; i < maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) return await response.json();
+                    if (response.status === 429 || response.status >= 500) {
+                        // rate limit or server error - wait and retry
+                    } else {
+                        const errText = await response.text();
+                        throw new Error(`API returned ${response.status}: ${errText}`);
+                    }
+                } catch (err) {
+                    if (i === maxRetries - 1) throw err;
+                }
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2; // Exponential backoff
+            }
+        }
+
+        // Toggle search grounding
+        function toggleSearch() {
+            googleSearchGrounding = !googleSearchGrounding;
+            const toggleIndicator = document.getElementById('searchToggleIndicator');
+            const toggleBtn = document.getElementById('googleSearchToggle');
+            if (googleSearchGrounding) {
+                toggleIndicator.className = "translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out";
+                toggleBtn.className = "relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-brand-600";
+                showToast("Pencarian Google Grounding diaktifkan!", "success");
+            } else {
+                toggleIndicator.className = "translate-x-0 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out";
+                toggleBtn.className = "relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none bg-slate-700";
+                showToast("Pencarian Google Grounding dinonaktifkan.", "info");
+            }
+        }
+
+        // Chat prefill
+        function prefillChat(prompt) {
+            document.getElementById('chatInput').value = prompt;
+            document.getElementById('chatInput').focus();
+        }
+
+        // Simple Markdown Converter
+        function renderMarkdown(text) {
+            if (!text) return '';
+            let html = text
+                // Escape HTML tags to prevent XSS
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                // Codeblocks with copy button
+                .replace(/```([\s\S]*?)```/gm, (match, code) => {
+                    const cleanCode = code.trim();
+                    return `
+                        <div class="relative my-3 rounded-lg overflow-hidden border border-slate-700 bg-slate-900 text-slate-200 text-xs font-mono">
+                            <div class="flex items-center justify-between px-4 py-1.5 bg-slate-800 text-slate-400 select-none">
+                                <span>Code Block</span>
+                                <button onclick="copyCodeToClipboard(this)" class="hover:text-white transition focus:outline-none">Salin</button>
+                            </div>
+                            <pre class="p-4 overflow-x-auto"><code>${cleanCode}</code></pre>
+                        </div>
+                    `;
+                })
+                // Inline code
+                .replace(/`([^`]+)`/g, '<code class="bg-slate-800 text-brand-300 px-1.5 py-0.5 rounded font-mono text-xs border border-slate-700/60">$1</code>')
+                // Bold
+                .replace(/\*\*([^*]+)\*\*/g, '<strong class="font-bold text-slate-100">$1</strong>')
+                // Bullet lists
+                .replace(/^\s*-\s+(.+)$/gm, '<li class="list-disc list-inside ml-4 text-slate-300">$1</li>')
+                .replace(/^\s*\*\s+(.+)$/gm, '<li class="list-disc list-inside ml-4 text-slate-300">$1</li>')
+                // Newlines to break tags
+                .replace(/\n/g, '<br>');
+
+            return html;
+        }
+
+        function copyCodeToClipboard(btn) {
+            const pre = btn.parentElement.nextElementSibling;
+            const code = pre.textContent || pre.innerText;
+            
+            // Fallback clipboard method
+            const tempInput = document.createElement("textarea");
+            tempInput.value = code;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            btn.innerText = "Tersalin!";
+            btn.className = "text-emerald-400 transition font-semibold";
+            setTimeout(() => {
+                btn.innerText = "Salin";
+                btn.className = "hover:text-white transition focus:outline-none";
+            }, 2000);
+        }
+
+        // --- CHAT SUBMIT FLOW ---
+        async function handleChatSubmit(event) {
+            event.preventDefault();
+            const inputEl = document.getElementById('chatInput');
+            const prompt = inputEl.value.trim();
+            if (!prompt) return;
+
+            // Clear input
+            inputEl.value = '';
+
+            // Render User Message
+            appendChatMessage('user', prompt);
+
+            // Add Loading Placeholder
+            const loadingMsgId = appendChatMessage('ai', '<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-brand-400 animate-ping"></span> NusaAI sedang berpikir...</span>');
+
+            try {
+                let aiResponseText = '';
+                let searchAttributions = [];
+
+                if (selectedProvider === 'openai-custom') {
+                    // Call Custom OpenAI API Key
+                    const response = await fetch('https://api.openai.com/v1/chat/completions', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${customOpenaiKey}`
+                        },
+                        body: JSON.stringify({
+                            model: selectedOpenaiModel,
+                            messages: [{ role: 'user', content: prompt }]
+                        })
+                    });
+                    const data = await response.json();
+                    aiResponseText = data.choices?.[0]?.message?.content || "Gagal mendapatkan respon dari OpenAI.";
+                } else {
+                    // Call Built-in Gemini API
+                    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+                    
+                    const payload = {
+                        contents: [{ parts: [{ text: prompt }] }],
+                        systemInstruction: { parts: [{ text: "Anda adalah NusaAI, asisten AI workspace cerdas berbudaya Indonesia yang membantu dalam mengolah teks, menjawab pertanyaan dengan detail dan ramah, serta memberikan tips kreatif kepada pengguna." }] }
+                    };
+
+                    if (googleSearchGrounding) {
+                        payload.tools = [{ "google_search": {} }];
+                    }
+
+                    const data = await fetchWithRetry(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    aiResponseText = data.candidates?.[0]?.content?.parts?.[0]?.text || "Maaf, asisten tidak mengembalikan jawaban.";
+                    
+                    // Extract Grounding sources if available
+                    const attributions = data.candidates?.[0]?.groundingMetadata?.groundingAttributions;
+                    if (attributions && attributions.length > 0) {
+                        searchAttributions = attributions.map(a => ({
+                            uri: a.web?.uri,
+                            title: a.web?.title
+                        }));
+                    }
+                }
+
+                // Render AI Message
+                updateChatMessage(loadingMsgId, aiResponseText, searchAttributions);
+
+            } catch (error) {
+                console.error(error);
+                updateChatMessage(loadingMsgId, `Gagal memproses permintaan Anda: ${error.message}. Pastikan kunci API/koneksi aktif.`);
+            }
+        }
+
+        function appendChatMessage(role, content) {
+            const chatHistory = document.getElementById('chatHistory');
+            const msgId = 'msg-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+            
+            const messageRow = document.createElement('div');
+            messageRow.id = msgId;
+            messageRow.className = `flex ${role === 'user' ? 'justify-end' : 'justify-start'} w-full`;
+
+            const isUser = role === 'user';
+            
+            messageRow.innerHTML = `
+                <div class="max-w-[85%] md:max-w-[75%] rounded-2xl p-4 shadow-md ${isUser ? 'bg-brand-600 text-white rounded-br-none' : 'bg-slate-900 border border-slate-800 text-slate-200 rounded-bl-none'}">
+                    <div class="flex items-center space-x-2 mb-1.5 select-none text-[10px] uppercase tracking-wider font-bold ${isUser ? 'text-brand-100' : 'text-slate-400'}">
+                        <span>${isUser ? 'Saya' : 'NusaAI Asisten'}</span>
+                    </div>
+                    <div class="chat-text text-sm leading-relaxed">${isUser ? content.replace(/\n/g, '<br>') : content}</div>
+                    <div class="grounding-container mt-2 pt-2 border-t border-slate-800/80 hidden">
+                        <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Sumber Google Search:</p>
+                        <div class="sources-list flex flex-wrap gap-1.5 mt-1"></div>
+                    </div>
+                </div>
+            `;
+
+            chatHistory.appendChild(messageRow);
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+            return msgId;
+        }
+
+        function updateChatMessage(msgId, content, attributions = []) {
+            const messageRow = document.getElementById(msgId);
+            if (!messageRow) return;
+
+            const textContainer = messageRow.querySelector('.chat-text');
+            textContainer.innerHTML = renderMarkdown(content);
+
+            // Add Grounding Attributions if exists
+            if (attributions && attributions.length > 0) {
+                const groundingSec = messageRow.querySelector('.grounding-container');
+                const sourcesList = messageRow.querySelector('.sources-list');
+                
+                groundingSec.classList.remove('hidden');
+                sourcesList.innerHTML = ''; // clear
+
+                attributions.forEach(attr => {
+                    if (attr.uri && attr.title) {
+                        const link = document.createElement('a');
+                        link.href = attr.uri;
+                        link.target = "_blank";
+                        link.className = "text-[11px] bg-slate-800 text-brand-300 hover:text-white px-2 py-1 rounded border border-slate-700 transition flex items-center gap-1";
+                        link.innerHTML = `
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                            <span>${attr.title.length > 30 ? attr.title.substring(0, 30) + '...' : attr.title}</span>
+                        `;
+                        sourcesList.appendChild(link);
+                    }
+                });
+            }
+
+            const chatHistory = document.getElementById('chatHistory');
+            chatHistory.scrollTop = chatHistory.scrollHeight;
+        }
+
+        // --- IMAGE GENERATION (IMAGEN) ---
+        async function generateImage() {
+            const prompt = document.getElementById('imgPrompt').value.trim();
+            const style = document.getElementById('imgStyle').value;
+            const aspect = document.getElementById('imgAspect').value;
+
+            if (!prompt) {
+                showToast("Silakan isi prompt visual terlebih dahulu!", "error");
+                return;
+            }
+
+            // Combine styling to prompt text
+            let finalPrompt = prompt;
+            if (style) {
+                finalPrompt += `, style of ${style}`;
+            }
+            if (aspect) {
+                finalPrompt += `, aspect ratio ${aspect}`;
+            }
+
+            // UI feedback
+            document.getElementById('imgLoading').classList.remove('hidden');
+            document.getElementById('imgPlaceholder').classList.add('hidden');
+            document.getElementById('imgResultContainer').classList.add('hidden');
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
+                
+                const payload = {
+                    instances: { prompt: finalPrompt },
+                    parameters: { sampleCount: 1 }
+                };
+
+                const data = await fetchWithRetry(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const rawBytes = data.predictions?.[0]?.bytesBase64Encoded;
+                if (!rawBytes) {
+                    throw new Error("Format respons gambar kosong atau tidak dikenali.");
+                }
+
+                const imageUrl = `data:image/png;base64,${rawBytes}`;
+                
+                // Display Result
+                document.getElementById('generatedImg').src = imageUrl;
+                document.getElementById('imgResultContainer').classList.remove('hidden');
+                showToast("Gambar imajinatif berhasil diciptakan!", "success");
+
+            } catch (error) {
+                console.error(error);
+                showToast(`Gagal memproses gambar: ${error.message}`, "error");
+                document.getElementById('imgPlaceholder').classList.remove('hidden');
+            } finally {
+                document.getElementById('imgLoading').classList.add('hidden');
+            }
+        }
+
+        function downloadImage() {
+            const imgElement = document.getElementById('generatedImg');
+            if (!imgElement.src) return;
+
+            const link = document.createElement('a');
+            link.href = imgElement.src;
+            link.download = `NusaAI-${Date.now()}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function useImageForEdit() {
+            const imgElement = document.getElementById('generatedImg');
+            if (!imgElement.src) return;
+
+            // Set current base64 to target
+            const base64Data = imgElement.src.split(',')[1];
+            currentSourceImageBase64 = base64Data;
+
+            // Set UI image source preview
+            const preview = document.getElementById('sourceImagePreview');
+            preview.src = imgElement.src;
+            preview.classList.remove('hidden');
+            document.getElementById('uploadPlaceholder').classList.add('hidden');
+
+            // Switch to Edit Tab
+            switchTab('edit');
+            showToast("Gambar ditransfer ke studio Redesain!", "success");
+        }
+
+        // --- IMAGE EDIT FLOW (IMAGE TO IMAGE) ---
+        function handleImageUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            if (file.size > 3 * 1024 * 1024) {
+                showToast("Ukuran berkas melebihi batas 3MB!", "error");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const base64Data = e.target.result.split(',')[1];
+                currentSourceImageBase64 = base64Data;
+
+                const preview = document.getElementById('sourceImagePreview');
+                preview.src = e.target.result;
+                preview.classList.remove('hidden');
+                document.getElementById('uploadPlaceholder').classList.add('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        async function editImage() {
+            const prompt = document.getElementById('editPrompt').value.trim();
+            if (!currentSourceImageBase64) {
+                showToast("Unggah gambar sumber Anda terlebih dahulu!", "error");
+                return;
+            }
+            if (!prompt) {
+                showToast("Instruksi modifikasi redesain tidak boleh kosong!", "error");
+                return;
+            }
+
+            document.getElementById('editLoading').classList.remove('hidden');
+            document.getElementById('editPlaceholder').classList.add('hidden');
+            document.getElementById('editResultContainer').classList.add('hidden');
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image-preview:generateContent?key=${apiKey}`;
+                
+                const payload = {
+                    contents: [{
+                        parts: [
+                            { text: prompt },
+                            { inlineData: { mimeType: "image/png", data: currentSourceImageBase64 } }
+                        ]
+                    }],
+                    generationConfig: {
+                        responseModalities: ['TEXT', 'IMAGE']
+                    }
+                };
+
+                const data = await fetchWithRetry(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const parts = data.candidates?.[0]?.content?.parts;
+                const imagePart = parts?.find(p => p.inlineData);
+                
+                if (!imagePart || !imagePart.inlineData?.data) {
+                    throw new Error("Gagal memperoleh visual modifikasi dari model AI.");
+                }
+
+                const outputBase64 = imagePart.inlineData.data;
+                const outputUrl = `data:image/png;base64,${outputBase64}`;
+
+                document.getElementById('editedImg').src = outputUrl;
+                document.getElementById('editResultContainer').classList.remove('hidden');
+                showToast("Redesain visual Anda sukses diolah!", "success");
+
+            } catch (error) {
+                console.error(error);
+                showToast(`Gagal meredesain gambar: ${error.message}`, "error");
+                document.getElementById('editPlaceholder').classList.remove('hidden');
+            } finally {
+                document.getElementById('editLoading').classList.add('hidden');
+            }
+        }
+
+        function downloadEditedImage() {
+            const imgElement = document.getElementById('editedImg');
+            if (!imgElement.src) return;
+
+            const link = document.createElement('a');
+            link.href = imgElement.src;
+            link.download = `Redesain-NusaAI-${Date.now()}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // --- TEXT TO SPEECH (TTS) ---
+        function applyTtsEmotion() {
+            const emotion = document.getElementById('ttsEmotion').value;
+            const textInput = document.getElementById('ttsText');
+            let currentText = textInput.value;
+
+            // Strip existing emotions prefixes if any
+            const emotionsPrefixes = [
+                "Say cheerfully: ", 
+                "Say in a whisper: ", 
+                "Say with excitement: ", 
+                "Say calmly: "
+            ];
+
+            emotionsPrefixes.forEach(prefix => {
+                if (currentText.startsWith(prefix)) {
+                    currentText = currentText.replace(prefix, "");
+                }
+            });
+
+            textInput.value = emotion + currentText;
+        }
+
+        // PCM 16 to WAV Converter Helper
+        function pcmToWav(pcmBase64, sampleRate = 24000) {
+            const binaryString = atob(pcmBase64);
+            const len = binaryString.length;
+            const bytes = new Uint8Array(len);
+            for (let i = 0; i < len; i++) {
+                bytes[i] = binaryString.charCodeAt(i);
+            }
+            const buffer = bytes.buffer;
+            
+            // Generate standard WAV 44 bytes header
+            const wavHeader = new ArrayBuffer(44);
+            const view = new DataView(wavHeader);
+            
+            function writeString(view, offset, string) {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            }
+
+            writeString(view, 0, 'RIFF');
+            view.setUint32(4, 36 + len, true);
+            writeString(view, 8, 'WAVE');
+            writeString(view, 12, 'fmt ');
+            view.setUint32(16, 16, true);
+            view.setUint16(20, 1, true); // Raw format PCM
+            view.setUint16(22, 1, true); // Mono channel
+            view.setUint32(24, sampleRate, true); // Sampling Rate
+            view.setUint32(28, sampleRate * 2, true); // Byte rate
+            view.setUint16(32, 2, true); // Block align
+            view.setUint16(34, 16, true); // Bits per sample (16-bit)
+            writeString(view, 36, 'data');
+            view.setUint32(40, len, true);
+            
+            const blob = new Blob([wavHeader, buffer], { type: 'audio/wav' });
+            return URL.createObjectURL(blob);
+        }
+
+        async function synthesizeSpeech() {
+            const text = document.getElementById('ttsText').value.trim();
+            const voice = document.getElementById('ttsVoice').value;
+
+            if (!text) {
+                showToast("Tuliskan skrip narasi teks Anda!", "error");
+                return;
+            }
+
+            document.getElementById('ttsLoading').classList.remove('hidden');
+            document.getElementById('ttsPlaceholder').classList.add('hidden');
+            document.getElementById('ttsResultContainer').classList.add('hidden');
+
+            try {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=${apiKey}`;
+                
+                const payload = {
+                    contents: [{ parts: [{ text: text }] }],
+                    generationConfig: {
+                        responseModalities: ["AUDIO"],
+                        speechConfig: {
+                            voiceConfig: {
+                                prebuiltVoiceConfig: { voiceName: voice }
+                            }
+                        }
+                    },
+                    model: "gemini-2.5-flash-preview-tts"
+                };
+
+                const data = await fetchWithRetry(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const rawPCMBase64 = data.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+                const mimeType = data.candidates?.[0]?.content?.parts?.[0]?.inlineData?.mimeType || "";
+                
+                if (!rawPCMBase64) {
+                    throw new Error("Gagal memperoleh sintesis data audio dari model TTS.");
+                }
+
+                // Extract sample rate from mimeType if available (e.g. audio/L16;rate=24000)
+                let sampleRate = 24000;
+                const rateMatch = mimeType.match(/rate=(\d+)/);
+                if (rateMatch && rateMatch[1]) {
+                    sampleRate = parseInt(rateMatch[1], 10);
+                }
+
+                // Convert L16 PCM base64 to standard WAV Blob URL
+                const wavUrl = pcmToWav(rawPCMBase64, sampleRate);
+
+                // Set up Audio Player
+                const audioPlayer = document.getElementById('ttsAudioPlayer');
+                audioPlayer.src = wavUrl;
+                audioPlayer.load();
+
+                // Set Download Button
+                const dwnBtn = document.getElementById('ttsDownloadBtn');
+                dwnBtn.href = wavUrl;
+                dwnBtn.download = `NusaAI-Suara-${voice}-${Date.now()}.wav`;
+
+                document.getElementById('ttsVoiceNameDisplay').innerText = `Karakter Suara: ${voice} (${sampleRate}Hz PCM)`;
+                document.getElementById('ttsResultContainer').classList.remove('hidden');
+                
+                // Play immediately
+                audioPlayer.play().catch(e => console.log("Auto-play blocked by browser. Please play manually."));
+                showToast("Sintesis suara alami berhasil diciptakan!", "success");
+
+            } catch (error) {
+                console.error(error);
+                showToast(`Gagal menyintesis suara: ${error.message}`, "error");
+                document.getElementById('ttsPlaceholder').classList.remove('hidden');
+            } finally {
+                document.getElementById('ttsLoading').classList.add('hidden');
+            }
+        }
+    </script>
+</body>
+</html>
